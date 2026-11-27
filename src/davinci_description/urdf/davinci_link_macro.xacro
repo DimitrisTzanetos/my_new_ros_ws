@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<robot name="davinci" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="davinci_link"
+    params="name color
+            mass
+            ixx ixy ixz iyy iyz izz
+            inertial_origin_xyz inertial_origin_rpy">
+    <link name="${name}">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://davinci_description/meshes/decimated/${name}.stl" />
+        </geometry>
+        <material name="${color}" />
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://davinci_description/meshes/decimated/${name}.stl" />
+        </geometry>
+      </collision>
+      <inertial>
+        <mass value="${mass}" />
+        <origin xyz="${inertial_origin_xyz}" rpy="${inertial_origin_rpy}" />
+        <inertia
+          ixx="${ixx}" ixy="${ixy}" ixz="${ixz}"
+          iyy="${iyy}" iyz="${iyz}"
+          izz="${izz}" />
+      </inertial>
+    </link>
+
+  </xacro:macro>
+
+</robot>

@@ -1,0 +1,21 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 50 # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    joint_group_position_controller:
+      type: joint_group_position_controller/JointGroupPositionController
+      ros__parameters:
+        joints:
+          - p4_arm_pitch_joint
+          - p4_arm_yaw_joint
+          - p4_arm_roll_joint
+          - p4_arm_pitch2_joint
+          - p4_arm_yaw2_joint
+          - p4_arm_insertion_joint
+          - p4_instrument_jaw_left_joint
+          - p4_instrument_jaw_right_joint
+        interface_name: position
+        command_timeout_ms: 100

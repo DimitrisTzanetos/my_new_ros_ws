@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>davinci_description</name>
+  <version>0.2.1</version>
+  <description>The davinci_description package, containing URDF and mesh files for the DaVinci robot.</description>
+  <maintainer email="kdh@es.aau.dk">Karl Damkjær Hansen</maintainer>
+  <license>GPLv3</license>
+
+  <author email="kdh@es.aau.dk">Karl Damkjær Hansen</author>
+  <author email="dwu@es.aau.dk">Daniel Winther Uhrenholt</author>
+  <author email="ces@es.aau.dk">Christoffer Eg Sloth</author>
+
+  <!-- Dependencies for building and executing -->
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>urdf</depend>
+  <depend>xacro</depend>
+  <depend>robot_state_publisher</depend>
+  <depend>gazebo_ros</depend>
+  <depend>rviz2</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
+

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="davinci_tower" params="parent">
+    <xacro:include filename="davinci_link_macro.xacro" />
+    <xacro:davinci_link name="tower_link"
+        color="surgical gray"
+        mass="10"
+        ixx="1" ixy="0" ixz="0"
+        iyy="1" iyz="0"
+        izz="1"
+        inertial_origin_xyz="0 0 0.5"
+        inertial_origin_rpy="0 0 0" />
+    <joint name="base_to_tower_joint" type="fixed">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <parent link="${parent}" />
+      <child link="tower_link" />
+    </joint>
+  </xacro:macro>
+</robot>

@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<robot name="davinci" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="robot_controller_config" default="$(find my_telemedicine_control)/config/controllers.yaml" />
+  <material name="Slate">
+    <color rgba="0.1 0.1 0.1 1"/>
+  </material>
+  <xacro:include filename="davinci_link_macro.xacro" />
+  <xacro:include filename="davinci_materials.xacro" />
+  <xacro:include filename="tower.xacro" />
+  <xacro:include filename="p4_arm.xacro" />
+  
+  <link name="world"/>
+  <joint name="world_fixed_joint" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+  </joint>
+  <link name="base_link">
+      <visual>
+        <geometry>
+          <mesh filename="package://davinci_description/meshes/base_link.stl" />
+        </geometry>
+        <material name="surgical gray"/>
+      </visual>
+      <collision>
+        <geometry>
+          <mesh filename="package://davinci_description/meshes/decimated/base_link.stl" />
+        </geometry>
+      </collision>
+      <inertial>
+        <mass value="50"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <inertia ixx="1" ixy="0" ixz="0" iyy="1" iyz="0" izz="1"/>
+      </inertial>
+  </link>
+ <xacro:p4_arm parent="base_link" />
+
+  <ros2_control name="RobotHardware" type="system">
+    <hardware>
+      <plugin>mock_components/GenericSystem</plugin>
+    </hardware>
+    <joint name="p4_arm_yaw_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="p4_arm_pitch_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="p4_arm_yaw2_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="p4_arm_roll_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="p4_arm_insertion_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="p4_rcm_roll_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="p4_rcm_pitch_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="p4_instrument_jaw_left_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="p4_instrument_jaw_right_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+</robot>

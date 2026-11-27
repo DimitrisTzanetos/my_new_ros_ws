@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="needle_driver_instrument" params="parent_link">
+    
+    <link name="p4_instrument_main_link">
+      <visual>
+        <geometry>
+          <mesh filename="package://davinci_description/meshes/p4_instrument_main_link.stl" scale="1 1 1"/>
+        </geometry>
+      </visual>
+      <collision>
+        <geometry>
+          <mesh filename="package://davinci_description/meshes/decimated/p4_instrument_main_link.stl" scale="1 1 1"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="0.001"/>
+        <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001"/>
+      </inertial>
+    </link>
+    <joint name="p4_instrument_fixed_joint" type="fixed">
+      <parent link="${parent_link}"/>
+      <child link="p4_instrument_main_link"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <link name="p4_instrument_jaw_left_link">
+      <visual>
+        <geometry>
+          <mesh filename="package://davinci_description/meshes/p4_instrument_jaw_left_link.stl" scale="1 1 1"/>
+        </geometry>
+      </visual>
+      <collision>
+        <geometry>
+          <mesh filename="package://davinci_description/meshes/decimated/p4_instrument_jaw_left_link.stl" scale="1 1 1"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="0.001"/>
+        <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001"/>
+      </inertial>
+    </link>
+    <joint name="p4_instrument_jaw_left_joint" type="revolute">
+      <parent link="p4_instrument_main_link"/>
+      <child link="p4_instrument_jaw_left_link"/>
+      <origin xyz="0.25 0 0" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-1.5708" upper="1.5708" effort="10" velocity="0.5"/>
+    </joint>
+    
+    <link name="p4_instrument_jaw_right_link">
+      <visual>
+        <geometry>
+          <mesh filename="package://davinci_description/meshes/p4_instrument_jaw_right_link.stl" scale="1 1 1"/>
+        </geometry>
+      </visual>
+      <collision>
+        <geometry>
+          <mesh filename="package://davinci_description/meshes/decimated/p4_instrument_jaw_right_link.stl" scale="1 1 1"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="0.001"/>
+        <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001"/>
+      </inertial>
+    </link>
+    <joint name="p4_instrument_jaw_right_joint" type="revolute">
+      <parent link="p4_instrument_main_link"/>
+      <child link="p4_instrument_jaw_right_link"/>
+      <origin xyz="0.25 0 0" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-1.5708" upper="1.5708" effort="10" velocity="0.5"/>
+    </joint>
+  </xacro:macro>
+</robot>

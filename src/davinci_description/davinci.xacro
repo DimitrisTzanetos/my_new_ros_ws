@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<robot name="davinci" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Import xacro macros -->
+  <!-- Corrected path: davinci_link_macro.xacro is now in the 'robots' subdirectory after installation -->
+  <xacro:include filename="$(find davinci_description)/robots/davinci_link_macro.xacro" />
+
+  <!-- Import components -->
+  <!-- Tower -->
+  <!-- Corrected path: tower.xacro is now in the 'robots' subdirectory after installation -->
+  <xacro:include filename="$(find davinci_description)/robots/tower.xacro" />
+
+  <!-- Arm -->
+  <!-- Corrected path: p4_arm.xacro is now in the 'robots' subdirectory after installation -->
+  <xacro:include filename="$(find davinci_description)/robots/p4_arm.xacro" />
+
+  <!-- Hand (Offset Remote Center Manipulator) -->
+  <!-- Corrected path: remote_center_manipulator.xacro is now in the 'robots' subdirectory after installation -->
+  <xacro:include filename="$(find davinci_description)/robots/remote_center_manipulator.xacro" />
+
+  <!-- Instrument -->
+  <!-- This path is correct as needle_driver.xacro is installed into 'share/davinci_description/instruments' -->
+  <xacro:include filename="$(find davinci_description)/instruments/needle_driver.xacro" />
+
+</robot>
+

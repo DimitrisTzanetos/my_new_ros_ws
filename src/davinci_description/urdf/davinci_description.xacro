@@ -1,0 +1,106 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="davinci_robot">
+
+  <!--
+  ΟΡΙΣΜΟΣ ΠΑΡΑΜΕΤΡΟΥ:
+  Δηλώνουμε την παράμετρο 'robot_controller_config' για τη διαδρομή
+  προς το αρχείο ρυθμίσεων των controllers.
+  -->
+  <xacro:arg name="robot_controller_config" default="$(find my_telemedicine_control)/config/controllers.yaml" />
+
+  <!-- Περιλαμβάνουμε τα απαραίτητα αρχεία. -->
+  <xacro:include filename="$(find davinci_description)/urdf/davinci_materials.xacro" />
+  <xacro:include filename="$(find davinci_description)/urdf/tower.xacro" />
+  
+  <!-- Base Link: Ο κεντρικός σύνδεσμος του ρομπότ. -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.5 0.5 0.1"/>
+      </geometry>
+      <material name="LightGrey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.01 0.01 0.01"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.001"/>
+      <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001"/>
+    </inertial>
+  </link>
+
+  <!-- Κλήση της μακροεντολής για τον πύργο. -->
+  <xacro:davinci_tower parent="base_link"/>
+  
+  <!-- Ρυθμίσεις Gazebo -->
+  <gazebo>
+    <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
+      <parameters>$(arg robot_controller_config)</parameters>
+    </plugin>
+  </gazebo>
+
+  <!-- ROS 2 Control configuration -->
+  <ros2_control name="RobotHardware" type="system">
+    <hardware>
+      <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+    </hardware>
+    <!-- Αρθρώσεις για τον βραχίονα και το εργαλείο. -->
+    <joint name="p4_arm_yaw1">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="p4_arm_yaw2">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="p4_arm_yaw3">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="p4_arm_roll1">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="p4_arm_yaw4">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="p4_hand_roll">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="p4_hand_pitch">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <!-- ΝΕΑ ΑΡΘΡΩΣΗ: Ολίσθηση του εργαλείου μέσα-έξω -->
+    <joint name="p4_instrument_slide">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <!-- ΝΕΕΣ ΑΡΘΡΩΣΕΙΣ: Τα δύο σαγόνια του εργαλείου -->
+    <joint name="needle_driver_jaw_left_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="needle_driver_jaw_right_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+</robot>

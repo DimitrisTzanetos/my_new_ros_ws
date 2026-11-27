@@ -1,0 +1,51 @@
+# Configuration for the ros_ign_bridge
+# The top-level must be a YAML sequence (list of bridges).
+-
+  # Bridge for joint states, from Gazebo to ROS 2
+  ros_topic_name: "/joint_states"
+  ign_topic_name: "/model/davinci_robot/joint_states"
+  ros_type_name: "sensor_msgs/msg/JointState"
+  ign_type_name: "ignition.msgs.Model"
+-
+  # Bridge for joint commands, from ROS 2 to Gazebo
+  # This is for p4_arm_pitch_joint
+  ros_topic_name: "/p4_arm_pitch_joint/command"
+  ign_topic_name: "/model/davinci_robot/joint/p4_arm_pitch_joint/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  ign_type_name: "ignition.msgs.Double"
+-
+  ros_topic_name: "/p4_arm_yaw_joint/command"
+  ign_topic_name: "/model/davinci_robot/joint/p4_arm_yaw_joint/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  ign_type_name: "ignition.msgs.Double"
+-
+  ros_topic_name: "/p4_arm_roll_joint/command"
+  ign_topic_name: "/model/davinci_robot/joint/p4_arm_roll_joint/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  ign_type_name: "ignition.msgs.Double"
+-
+  ros_topic_name: "/p4_arm_pitch2_joint/command"
+  ign_topic_name: "/model/davinci_robot/joint/p4_arm_pitch2_joint/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  ign_type_name: "ignition.msgs.Double"
+-
+  ros_topic_name: "/p4_arm_yaw2_joint/command"
+  ign_topic_name: "/model/davinci_robot/joint/p4_arm_yaw2_joint/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  ign_type_name: "ignition.msgs.Double"
+-
+  ros_topic_name: "/p4_arm_insertion_joint/command"
+  ign_topic_name: "/model/davinci_robot/joint/p4_arm_insertion_joint/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  ign_type_name: "ignition.msgs.Double"
+-
+  ros_topic_name: "/p4_instrument_jaw_left_joint/command"
+  ign_topic_name: "/model/davinci_robot/joint/p4_instrument_jaw_left_joint/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  ign_type_name: "ignition.msgs.Double"
+-
+  ros_topic_name: "/p4_instrument_jaw_right_joint/command"
+  ign_topic_name: "/model/davinci_robot/joint/p4_instrument_jaw_right_joint/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  ign_type_name: "ignition.msgs.Double"
+

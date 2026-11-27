@@ -1,0 +1,22 @@
+<?xml version="1.0" ?>
+<sdf version="1.7">
+  <model name="davinci_xi_robot_arm_model">
+    <static>true</static> <link name="base_link_visual">
+      <visual name="visual">
+        <geometry>
+          <mesh>
+            <uri>model://davinci_xi_robot/meshes/3d-model.dae</uri>
+            <scale>0.001 0.001 0.001</scale> </mesh>
+        </geometry>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <mesh>
+            <uri>model://davinci_xi_robot/meshes/3d-model.dae</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

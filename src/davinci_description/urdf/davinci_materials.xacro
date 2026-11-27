@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- 
+  Ορισμός όλων των υλικών (materials) για το URDF του ρομπότ.
+  Είναι κρίσιμο τα ονόματα να ταιριάζουν ακριβώς (πεζά/κεφαλαία)
+  με τα ονόματα που χρησιμοποιούνται στα links του ρομπότ.
+  -->
+
+  <material name="Black">
+    <color rgba="0.0 0.0 0.0 1.0"/>
+  </material>
+
+  <material name="Red">
+    <color rgba="0.8 0.0 0.0 1.0"/>
+  </material>
+
+  <material name="Green">
+    <color rgba="0.0 0.8 0.0 1.0"/>
+  </material>
+
+  <material name="Blue">
+    <color rgba="0.0 0.0 0.8 1.0"/>
+  </material>
+
+  <material name="White">
+    <color rgba="1.0 1.0 1.0 1.0"/>
+  </material>
+
+  <material name="Grey">
+    <color rgba="0.7 0.7 0.7 1.0"/>
+  </material>
+
+  <material name="LightGrey">
+    <color rgba="0.85 0.85 0.85 1.0"/>
+  </material>
+
+  <material name="DarkGrey">
+    <color rgba="0.3 0.3 0.3 1.0"/>
+  </material>
+
+  <material name="DaVinciBodyColor">
+    <color rgba="0.2 0.2 0.2 1.0"/>
+  </material>
+
+  <material name="DaVinciArmColor">
+    <color rgba="0.6 0.6 0.6 1.0"/>
+  </material>
+
+  <material name="DaVinciToolColor">
+    <color rgba="0.8 0.4 0.0 1.0"/>
+  </material>
+
+  <material name="surgical gray">
+    <color rgba="0.5 0.5 0.5 1.0"/>
+  </material>
+
+  <material name="slate">
+    <color rgba="0.4 0.4 0.4 1.0"/>
+  </material>
+
+</robot>

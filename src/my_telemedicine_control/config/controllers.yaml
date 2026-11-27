@@ -1,0 +1,38 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100 # Hz
+
+    davinci_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+davinci_arm_controller:
+  ros__parameters:
+    joints:
+      - p4_arm_yaw_joint
+      - p4_arm_pitch_joint
+      - p4_arm_yaw2_joint
+      - p4_arm_roll_joint
+      - p4_arm_insertion_joint
+      - p4_rcm_roll_joint
+      - p4_rcm_pitch_joint
+      - p4_instrument_jaw_left_joint
+      - p4_instrument_jaw_right_joint
+    
+    command_interfaces:
+      - position
+
+    state_interfaces:
+      - position
+      - velocity
+
+    state_publish_rate: 50.0
+    action_monitor_rate: 20.0
+    allow_partial_joints_goal: true
+    open_loop_control: false
+    constraints:
+      stopped_velocity_tolerance: 0.02
+      goal_time_tolerance: 0.0
+
